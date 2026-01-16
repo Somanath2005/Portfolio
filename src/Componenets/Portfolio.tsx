@@ -1,9 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import { useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import Swal from "sweetalert2";
-import emailjs from "@emailjs/browser";
 import {
   Code2,
   Database,
@@ -27,13 +31,11 @@ import {
   Send,
   Instagram,
   MessageCircle,
-  FileText,
-  icons,
   Download,
 } from "lucide-react";
 
 export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState("home");
+  const [, setActiveSection] = useState("home");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -47,6 +49,8 @@ export default function Portfolio() {
   const { scrollYProgress } = useScroll();
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.8]);
+  // const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const navItems = [
@@ -112,7 +116,7 @@ export default function Portfolio() {
     {
       degree: "SECONDARY SCHOOL CERTIFICATE",
       institution: "Basudev High School",
-      period: "20018 - 2020",
+      period: "2018 - 2020",
     },
   ];
 
@@ -231,16 +235,37 @@ export default function Portfolio() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [navItems]);
 
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious();
+
+    if (previous === undefined) return;
+
+    if (latest > previous && latest > 100) {
+      // scrolling DOWN
+      setHidden(true);
+    } else {
+      // scrolling UP
+      setHidden(false);
+    }
+  });
+
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-900 via-purple-900 to-slate-900">
       {/* Navigation */}
       <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-white/10"
+        variants={{
+          visible: { y: 0 },
+          hidden: { y: "-100%" },
+        }}
+        animate={hidden ? "hidden" : "visible"}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b shadow-2xl border-white/10"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
+            {/* Logo */}
             <motion.div
               whileHover={{ scale: 1.05 }}
               className="text-2xl font-bold bg-linear-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent"
@@ -254,18 +279,14 @@ export default function Portfolio() {
                 <a
                   key={item}
                   href={`#${item.toLowerCase()}`}
-                  className={`transition-colors ${
-                    activeSection === item.toLowerCase()
-                      ? "text-violet-400"
-                      : "text-white/70 hover:text-white"
-                  }`}
+                  className="text-white/70 hover:text-white transition-colors"
                 >
                   {item}
                 </a>
               ))}
             </div>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden text-white"
@@ -374,7 +395,7 @@ export default function Portfolio() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="flex flex-wrap gap-4"
+                className="flex flex-wrap justify-center items-center gap-4"
               >
                 <motion.a
                   href="#contact"
@@ -866,7 +887,7 @@ export default function Portfolio() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="text-3xl sm:text-4xl flex  justify-center md:text-5xl font-bold mb-4">
               <span className="bg-linear-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent">
                 Contact With Me
               </span>
