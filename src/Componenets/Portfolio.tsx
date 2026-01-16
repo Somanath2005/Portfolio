@@ -101,17 +101,17 @@ export default function Portfolio() {
   const education = [
     {
       degree: "BACHELOR DEGREE",
-      institution: "Gandhi Institute For Technology",
+      institution: "GIFT Autonomous",
       period: "2022 - 2026",
     },
     {
       degree: "HIGHER SECONDARY CERTIFICATE",
-      institution: "Mohnsubudhi Heigher Secondary School",
+      institution: "Mohnsubudhi Higher Secondary School",
       period: "2020 - 2022",
     },
     {
       degree: "SECONDARY SCHOOL CERTIFICATE",
-      institution: "Basudev School",
+      institution: "Basudev High School",
       period: "20018 - 2020",
     },
   ];
@@ -390,17 +390,17 @@ export default function Portfolio() {
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="
-    px-5 py-3 text-sm
-    md:px-8 md:py-4 md:text-base
-    bg-white/10 backdrop-blur-md text-white
-    rounded-full font-semibold
-    border-2 border-white/20
-    hover:bg-white/20 transition-all
-    flex items-center gap-2
-  "
+                  px-5 py-3 text-sm
+                  md:px-8 md:py-4 md:text-base
+                  bg-white/10 backdrop-blur-md text-white
+                  rounded-full font-semibold
+                  border-2 border-white/20
+                  hover:bg-white/20 transition-all
+                  flex items-center gap-2
+                "
                 >
                   Get Resume
-                  <Download size={16} className="md:w-[18px] md:h-[18px]" />
+                  <Download size={16} className="md:w-4.5 md:h-4.5" />
                 </motion.a>
               </motion.div>
             </motion.div>
@@ -531,7 +531,7 @@ export default function Portfolio() {
             className="grid md:grid-cols-2 gap-8 justify-center mb-20"
           >
             {/* Left - Text Content */}
-            <div className="relative ml-5 md:ml-12">
+            <div className="relative ">
               <div className="absolute inset-0 bg-linear-to-r from-violet-600 to-purple-600 rounded-3xl blur-xl opacity-20" />
               <div className="relative bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-8 hover:border-white/30 transition-all">
                 <p
@@ -677,7 +677,7 @@ export default function Portfolio() {
                       whileInView={{ width: `${skill.level}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 1, delay: index * 0.1 }}
-                      className={`absolute top-0 left-0 h-full bg-gradient-to-r ${skill.color} rounded-full`}
+                      className={`absolute top-0 left-0 h-full bg-linear-to-r ${skill.color} rounded-full`}
                     />
                   </div>
                 </div>
@@ -866,7 +866,7 @@ export default function Portfolio() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
               <span className="bg-linear-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent">
                 Contact With Me
               </span>
@@ -874,7 +874,7 @@ export default function Portfolio() {
           </motion.div>
 
           {/* Grid */}
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Left - Contact Form */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
@@ -884,8 +884,8 @@ export default function Portfolio() {
               className="relative group w-full"
             >
               <div className="absolute inset-0 bg-linear-to-r from-violet-600 to-purple-600 rounded-3xl blur-xl opacity-20 group-hover:opacity-30 transition-opacity" />
-              <div className="relative bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-6 sm:p-8 hover:border-white/30 transition-all w-full">
-                <p className="text-white/70 text-sm mb-6 leading-relaxed">
+              <div className="relative bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-3xl p-5 sm:p-6 md:p-8 hover:border-white/30 transition-all w-full">
+                <p className="text-white/70 text-sm sm:text-base mb-6 leading-relaxed">
                   If you have any questions or concerns, please don&apos;t
                   hesitate to contact me. I am open to any work opportunities
                   that align with my skills and interests.
@@ -894,7 +894,7 @@ export default function Portfolio() {
                 <form onSubmit={handleSubmit} className="space-y-6 w-full">
                   {/* Name */}
                   <div>
-                    <label className="block text-white font-semibold mb-2">
+                    <label className="block text-white font-semibold mb-2 text-sm sm:text-base">
                       Your Name:
                     </label>
                     <input
@@ -902,14 +902,14 @@ export default function Portfolio() {
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-violet-400 transition-all"
+                      className="w-full px-4 py-3 text-sm sm:text-base bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-violet-400 transition-all"
                       placeholder="Enter your name"
                     />
                   </div>
 
                   {/* Email */}
                   <div>
-                    <label className="block text-white font-semibold mb-2">
+                    <label className="block text-white font-semibold mb-2 text-sm sm:text-base">
                       Your Email:
                     </label>
                     <input
@@ -917,7 +917,7 @@ export default function Portfolio() {
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-violet-400 transition-all"
+                      className="w-full px-4 py-3 text-sm sm:text-base bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-violet-400 transition-all"
                       placeholder="Enter your email"
                     />
                     {formErrors.email && (
@@ -929,7 +929,7 @@ export default function Portfolio() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-white font-semibold mb-2">
+                    <label className="block text-white font-semibold mb-2 text-sm sm:text-base">
                       Your Message:
                     </label>
                     <textarea
@@ -937,9 +937,9 @@ export default function Portfolio() {
                       value={formData.message}
                       onChange={handleInputChange}
                       rows={4}
-                      className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-violet-400 transition-all resize-none"
+                      className="w-full px-4 py-3 text-sm sm:text-base bg-white/5 border border-white/10 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-violet-400 transition-all resize-none"
                       placeholder="Enter your message"
-                    ></textarea>
+                    />
                     {formErrors.message && (
                       <p className="text-red-400 text-sm mt-2">
                         {formErrors.message}
@@ -952,10 +952,10 @@ export default function Portfolio() {
                     type="submit"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className="w-full py-4 bg-linear-to-r from-pink-500 to-purple-600 text-white rounded-2xl font-semibold shadow-2xl hover:shadow-pink-500/50 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3 sm:py-4 text-sm sm:text-base bg-linear-to-r from-pink-500 to-purple-600 text-white rounded-2xl font-semibold shadow-2xl hover:shadow-pink-500/50 transition-all flex items-center justify-center gap-2"
                   >
                     SEND MESSAGE
-                    <Send size={20} />
+                    <Send size={18} className="sm:size-5" />
                   </motion.button>
                 </form>
               </div>
@@ -996,12 +996,12 @@ export default function Portfolio() {
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
                     whileHover={{ x: 10 }}
-                    className="relative group flex items-center gap-4 p-4 sm:p-6 bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-2xl hover:border-white/30 transition-all w-full"
+                    className="relative group flex items-center gap-4 p-4 sm:p-6 bg-white/5 backdrop-blur-md border-2 border-white/10 rounded-2xl hover:border-white/30 transition-all w-full overflow-hidden"
                   >
                     <div className="p-3 bg-linear-to-br from-violet-600 to-purple-600 rounded-xl">
-                      <contact.icon className="w-6 h-6 text-white" />
+                      <contact.icon className="w-5 sm:w-6 h-5 sm:h-6 text-white" />
                     </div>
-                    <p className="text-white font-semibold truncate">
+                    <p className="text-white font-medium text-sm sm:text-base break-all">
                       {contact.label}
                     </p>
                   </motion.a>
